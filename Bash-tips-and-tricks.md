@@ -95,3 +95,4 @@ for ((i=0; ${#array[@]}-1; i++)) ; do
    echo ${array[i]}
 done
 ```
+You can see that `${#array[@]}` is the number of array items and so the last item is addressed to that number minus 1.
