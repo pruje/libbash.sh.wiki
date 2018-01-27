@@ -1,0 +1,67 @@
+**This page is currently writing. Come later to see improvements!**
+
+# Introduction
+Develop in BASH can really be a nightmare if you are not aware of some details about it.
+
+# Table of contents
+* [Spaces and quotes](spaces-quotes)
+
+# Spaces and quotes
+<a name="spaces-quotes"></a>
+You should ALWAYS put double quotes around your variables!
+
+## Quotes in arguments
+Consider this example:
+```bash
+mycommand() {
+    first=$1
+    second=$2
+    ...
+}
+arg1="argument with spaces"
+arg2=1234
+mycommand $arg1 $arg2
+```
+In this case, `$first` has `argument` and `$second` has `with`. To avoid this, call:
+```bash
+mycommand "$arg1" "$arg2"
+```
+## Quotes in variables attribution
+Variable attribution is a rare case where you don't need quotes. The following example is correct:
+```bash
+var1="variable with spaces"
+var2=$var1
+```
+But if you cant to concatenate with another string, don't miss the quotes:
+```bash
+var1="variable with spaces"
+var2="$var1 and something else"
+```
+## Quotes in parsing arguments
+Consider this example:
+```bash
+mycommand() {
+    for arg in $* ; do
+        echo $arg
+    done
+}
+arg1="argument with spaces"
+arg2=1234
+mycommand "$arg1" "$arg2"
+```
+It will return:
+```bash
+argument
+with
+spaces
+1234
+```
+To avoid that, you can parse arguments with the shift command:
+```bash
+mycommand() {
+    while [ $# -gt 0 ] ; do
+        echo $1
+        shift
+    done
+}
+```
