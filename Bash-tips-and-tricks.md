@@ -138,7 +138,7 @@ John
 ```
 To avoid that, you have to parse your array using ids:
 ```bash
-for ((i=0; i < ${#array[@]}-1; i++)) ; do
+for ((i=0; i < ${#array[@]}; i++)) ; do
    echo ${array[i]}
 done
 ```
