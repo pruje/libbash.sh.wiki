@@ -6,8 +6,10 @@ Even if libbash.sh helps you a lot 😃, here are some tips and tricks you shoul
 
 # Table of contents
 * [Spaces and quotes](spaces-quotes)
+  * Quotes in arguments
   * Quotes in variables attribution
   * Quotes in parsing arguments
+  * Quotes in arrays
 
 # Spaces and quotes
 <a name="spaces-quotes"></a>
