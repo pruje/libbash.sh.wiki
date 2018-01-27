@@ -6,15 +6,30 @@ Even if libbash.sh helps you a lot 😃, here are some tips and tricks you shoul
 
 # Table of contents
 * [Spaces and quotes](#spaces-quotes)
+  * Quotes in paths
   * Quotes in arguments
   * Quotes in variables attribution
   * Quotes in parsing arguments
   * Quotes in arrays
+  * Simple quotes or double quotes?
 
 # Spaces and quotes
 <a name="spaces-quotes"></a>
-You should ALWAYS put double quotes around your variables!
+You should ALWAYS put double quotes around your variables! Let's see why:
 
+## Quotes in paths
+If you make any operation on paths and files, put ALWAYS double quotes around them, or paths with spaces will fail to open. Example:
+```bash
+$ file="/path/file with spaces.txt"
+$ cat $file
+cat: /path/file does not exists!
+cat: with does not exists!
+cat: spaces.txt does not exists!
+```
+You should have done:
+```bash
+cat "$file"
+```
 ## Quotes in arguments
 Consider this example:
 ```bash
@@ -96,3 +111,15 @@ for ((i=0; ${#array[@]}-1; i++)) ; do
 done
 ```
 You can see that `${#array[@]}` is the number of array items and so the last item is addressed to that number minus 1.
+
+## Simple quotes or double quotes?
+You should prefer double quotes, but it depends what you want to do. While `var="some text"` and `var='some text'` does exactly the same, it will not work properly if you include variable names inside simple quotes:
+```bash
+$ var='some text'
+# bad call
+$ echo '$var with spaces'
+$var with spaces
+# good call
+$ echo "$var with spaces"
+some text with spaces
+```
