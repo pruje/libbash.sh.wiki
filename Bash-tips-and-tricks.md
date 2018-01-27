@@ -5,7 +5,7 @@ Develop in BASH can really be a nightmare if you are not aware of some details a
 Even if libbash.sh helps you a lot 😃, here are some tips and tricks you should know:
 
 # Table of contents
-* [Spaces and quotes](spaces-quotes)
+* [Spaces and quotes](#spaces-quotes)
   * Quotes in arguments
   * Quotes in variables attribution
   * Quotes in parsing arguments
