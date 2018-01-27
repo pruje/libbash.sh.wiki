@@ -78,6 +78,11 @@ With quotes, it will never crash, even if variable is empty:
 ```bash
 $ if [ "$var" == hello ] ; then ...
 ```
+Surprisingly, the `case` statement does not need quotes:
+```bash
+var="some text"
+case $var in ...
+```
 
 ## Quotes in variables attribution
 Variable attribution is a rare case where you don't need quotes. The following example is correct:
