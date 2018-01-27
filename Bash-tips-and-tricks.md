@@ -2,9 +2,12 @@
 
 # Introduction
 Develop in BASH can really be a nightmare if you are not aware of some details about it.
+Even if libbash.sh helps you a lot 😃, here are some tips and tricks you should know:
 
 # Table of contents
 * [Spaces and quotes](spaces-quotes)
+  * Quotes in variables attribution
+  * Quotes in parsing arguments
 
 # Spaces and quotes
 <a name="spaces-quotes"></a>
@@ -26,6 +29,7 @@ In this case, `$first` has `argument` and `$second` has `with`. To avoid this, c
 ```bash
 mycommand "$arg1" "$arg2"
 ```
+
 ## Quotes in variables attribution
 Variable attribution is a rare case where you don't need quotes. The following example is correct:
 ```bash
@@ -37,6 +41,7 @@ But if you cant to concatenate with another string, don't miss the quotes:
 var1="variable with spaces"
 var2="$var1 and something else"
 ```
+
 ## Quotes in parsing arguments
 Consider this example:
 ```bash
@@ -64,4 +69,27 @@ mycommand() {
         shift
     done
 }
+```
+
+## Quotes in arrays
+Consider this example:
+```bash
+array=("hello world" "this is John")
+for a in ${array[@]} ; do
+   echo $a
+done
+```
+This will return:
+```bash
+hello
+world
+this
+is
+John
+```
+To avoid that, you have to parse your array using ids:
+```bash
+for ((i=0; ${#array[@]}-1; i++)) ; do
+   echo ${array[i]}
+done
 ```
