@@ -1,4 +1,4 @@
-**This page is currently writing. Come later to see improvements!**
+This page is not complete. Please see the amazing tool (Shellcheck)[https://www.shellcheck.net/]
 
 # Introduction
 Develop in BASH can really be a nightmare if you are not aware of some details about it.
@@ -115,12 +115,11 @@ with
 spaces
 1234
 ```
-To avoid that, you can parse arguments with the shift command:
+To avoid that, you have to use `"$@"` instead of `$*`:
 ```bash
 mycommand() {
-    while [ $# -gt 0 ] ; do
+    for arg in "$@" ; do
         echo $1
-        shift
     done
 }
 ```
@@ -141,13 +140,12 @@ this
 is
 John
 ```
-To avoid that, you have to parse your array using ids:
+To avoid that, you have to use quotes:
 ```bash
-for ((i=0; i < ${#array[@]}; i++)) ; do
-   echo ${array[i]}
+for a in "${array[@]}" ; do
+   echo $a
 done
 ```
-You can see that `${#array[@]}` is the number of array items and so the last item is addressed to that number minus 1.
 
 ## Quotes in commands
 See chapter `Commands and spaces` in [Running commands](#running-commands) section.
