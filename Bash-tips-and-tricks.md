@@ -1,4 +1,4 @@
-This page is not complete. Please see the amazing tool (Shellcheck)[https://www.shellcheck.net/]
+This page is not complete. Please see the amazing tool [Shellcheck](https://www.shellcheck.net/)
 
 # Introduction
 Develop in BASH can really be a nightmare if you are not aware of some details about it.
