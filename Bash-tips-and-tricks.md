@@ -1,6 +1,7 @@
 # Introduction
 Develop in BASH can really be a nightmare if you are not aware of some details about it.
 Even if libbash.sh helps you a lot 😃, here are some tips and tricks you should know.
+
 To go further, see the amazing tool [Shellcheck](https://www.shellcheck.net/).
 
 # Table of contents
